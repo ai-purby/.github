@@ -43,7 +43,7 @@
 Purby는 **음성 인터랙션**과 **3D 캐릭터 UI**를 결합한 AI 스마트 디스플레이입니다.
 
 사용자가 **"퍼비야"** 하고 부르면 퍼비가 고개를 돌려 귀를 기울이고, 일정·날씨·메모·타이머 같은 일상 정보를 친근한 반말과 감정이 담긴 목소리로 알려줍니다.
-평소에는 거실이나 책상 위에 놓인 디지털 액자처럼 생활 정보를 보여주고, 앞에 사람이 있으면 퍼비가 그 사람을 바라봅니다.
+평소에는 거실이나 책상 위에 놓인 디지털 액자처럼 생활 정보를 보여줍니다.
 
 > 차갑게 정보만 띄우는 스마트 디스플레이가 아니라, **곁에 두고 말을 거는 작은 친구** 같은 경험을 목표로 합니다.
 
@@ -107,7 +107,6 @@ Purby는 **음성 인터랙션**과 **3D 캐릭터 UI**를 결합한 AI 스마�
 ### 🐣 캐릭터 기반 디바이스 UI
 
 - **three.js 3D 퍼비 캐릭터**가 듣기, 생각하기, 말하기 상태에 따라 움직여요.
-- 웹캠으로 얼굴 위치를 찾아 **퍼비가 사용자를 바라보고**, 아무도 없으면 화면을 꺼요. 영상은 저장하거나 전송하지 않고 얼굴 좌표만 써요.
 - 듣는 동안에는 음량 막대와 효과음, 말할 때는 **실시간 자막과 말풍선**을 보여줘요.
 - 시간·날씨·일정·메모·타이머 카드를 뉴모피즘 스타일로 한 화면에 모았어요.
 
@@ -158,9 +157,7 @@ flowchart LR
     subgraph Device["🖼️ Purby Device (Jetson Nano)"]
         direction TB
         PY["Python Client<br/>호출어 · 녹음 · 재생"]
-        VI["Vision<br/>OpenCV YuNet 얼굴 위치"]
         UI["React + three.js<br/>캐릭터 Web UI"]
-        VI -- "SSE (localhost)" --> UI
     end
 
     subgraph Mobile["📱 iOS App"]
@@ -203,7 +200,7 @@ flowchart LR
 | 분야 | 기술 | 용도 |
 | --- | --- | --- |
 | **Device UI** | <img src="https://img.shields.io/badge/React%2019-61DAFB?style=flat-square&logo=react&logoColor=black"/> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white"/> <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white"/> <img src="https://img.shields.io/badge/three.js-000000?style=flat-square&logo=threedotjs&logoColor=white"/> <img src="https://img.shields.io/badge/pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white"/> | 퍼비 화면, 3D 캐릭터(GLB) 렌더링, QR 페어링 화면 |
-| **Device Client** | <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/> <img src="https://img.shields.io/badge/openWakeWord-222222?style=flat-square"/> <img src="https://img.shields.io/badge/ONNX%20Runtime-005CED?style=flat-square&logo=onnx&logoColor=white"/> <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white"/> | 호출어 감지, 녹음·발화 종료 판정, 응답 재생, 얼굴 위치 추적 |
+| **Device Client** | <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/> <img src="https://img.shields.io/badge/openWakeWord-222222?style=flat-square"/> <img src="https://img.shields.io/badge/ONNX%20Runtime-005CED?style=flat-square&logo=onnx&logoColor=white"/> | 호출어 감지, 녹음·발화 종료 판정, 응답 재생 |
 | **Mobile** | <img src="https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white"/> <img src="https://img.shields.io/badge/SwiftUI-0D96F6?style=flat-square&logo=swift&logoColor=white"/> | iOS 17+ 앱: 로그인, 일정·메모 관리, QR 디바이스 연결 |
 | **Backend** | <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/> <img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white"/> <img src="https://img.shields.io/badge/Alembic-6BA81E?style=flat-square"/> <img src="https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white"/> | REST · WebSocket · SSE API, 비동기 ORM, DB 마이그레이션 |
 | **Database** | <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white"/> <img src="https://img.shields.io/badge/pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white"/> <img src="https://img.shields.io/badge/Redis-FF4438?style=flat-square&logo=redis&logoColor=white"/> | 사용자 데이터, 기억 벡터 검색(HNSW), 세션·캐시·맥락 |
@@ -239,8 +236,8 @@ Purby/
 │   └── docs/contracts/   # 음성 WS · 페어링 · 로그인 등 API 계약
 │
 ├── purby-device/         # Jetson Nano Python 클라이언트
-│   ├── purby_device/     # 호출어, 오디오, WS 클라이언트, 비전, 볼륨
-│   ├── models/           # "퍼비야" 호출어 모델, YuNet 얼굴 검출 모델
+│   ├── purby_device/     # 호출어, 오디오, WS 클라이언트, 볼륨
+│   ├── models/           # "퍼비야" 호출어 모델
 │   ├── training/         # 호출어 모델 학습 스크립트
 │   └── jetson/           # 설치 스크립트, systemd 서비스, 화면 자동 실행
 │
@@ -257,29 +254,16 @@ Purby/
 ## 🔧 Hardware Design
 
 Purby 디바이스는 **Jetson Nano Developer Kit J1020 4GB**와 **ZEUSLAP P16K 포터블 디스플레이**를 하나의 액자 프레임 안에 통합했어요.
-전면에는 디스플레이를, 내부와 후면에는 Jetson Nano와 전원 모듈을 배치해 **겉보기에는 평범한 디지털 액자, 안에서는 AI 디바이스**로 동작해요.
+전면에는 디스플레이를, 내부와 후면에는 Jetson Nano를 배치해 **겉보기에는 평범한 디지털 액자, 안에서는 AI 디바이스**로 동작해요.
 
-### ⚡ Power Design
-
-<img src="./assets/hardware_design.png" alt="Purby hardware power design" width="100%"/>
-
-220V AC 입력 하나를 12V DC 어댑터로 변환한 뒤, 터미널 블럭에서 디스플레이와 Jetson Nano로 나눠 공급해요.
-
-- **P16K 디스플레이**: 12V → PD 변환 모듈 → USB-C PD 입력
-- **Jetson Nano**: 12V → 강압 모듈 → 5V DC 잭
-- **프레임 내부 배치**: 보드, 전원 모듈, 배선을 프레임 안에 넣어 외부에는 전원 케이블 하나만 보여요
-
-### 🖼️ Frame & Components
+### 🖼️ Components
 
 | 구성 요소 | 역할 |
 | --- | --- |
 | Jetson Nano Developer Kit J1020 4GB | 디바이스 메인 보드 |
 | ZEUSLAP P16K Portable Display | 퍼비 캐릭터 UI와 생활 정보 출력 |
 | ReSpeaker Lite | 음성 입력 마이크 (칩 내장 잡음 억제·에코 제거) |
-| USB Webcam | 사용자 얼굴 위치 감지 (퍼비 시선, 화면 자동 켜기/끄기) |
-| 12V DC Adapter · Terminal Block | 단일 전원 입력과 분기 |
-| PD Conversion Module · Step-down Module | 디스플레이용 USB-C PD, Jetson용 12V → 5V 변환 |
-| Frame Body | 디스플레이·보드·전원 모듈을 수납하는 액자형 외장 |
+| Frame Body | 디스플레이와 보드를 수납하는 액자형 외장 |
 
 <br/>
 
@@ -376,7 +360,7 @@ Jetson Nano 4GB에서 직접 돌리는 **faster-whisper small(int8)**을 기준 
         <li>디바이스 프론트엔드 UI 개발</li>
         <li>캐릭터 기반 상태 UI 설계 및 구현</li>
         <li>날씨 API 연동 및 Redis 캐싱 설계</li>
-        <li>Jetson Nano 하드웨어 구성 및 전원 설계</li>
+        <li>Jetson Nano 하드웨어 구성</li>
         <li>발표 자료 제작 및 문서화</li>
       </ul>
     </td>
