@@ -360,7 +360,7 @@ Jetson Nano 4GB에서 직접 돌리는 **faster-whisper small(int8)**을 기준 
 
 ## 🎬 Demo Video
 
-[![Demo Video](https://img.youtube.com/vi/-w7taMdxVaE/hqdefault.jpg)](https://www.youtube.com/watch?v=-w7taMdxVaE)
+[![Demo Video](https://img.youtube.com/vi/soXsh5uQKFU/hqdefault.jpg)](https://www.youtube.com/watch?v=soXsh5uQKFU)
 
 <br/>
 
