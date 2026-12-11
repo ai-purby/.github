@@ -152,40 +152,7 @@ sequenceDiagram
 
 ## 🏗️ System Architecture
 
-```mermaid
-flowchart LR
-    subgraph Device["🖼️ Purby Device (Jetson Nano)"]
-        direction TB
-        PY["Python Client<br/>호출어 · 녹음 · 재생"]
-        UI["React + three.js<br/>캐릭터 Web UI"]
-    end
-
-    subgraph Mobile["📱 iOS App"]
-        APP["SwiftUI<br/>로그인 · 일정 · 메모 · QR 페어링"]
-    end
-
-    subgraph Server["☁️ Oracle Cloud (Docker)"]
-        direction TB
-        API["FastAPI"]
-        PG[("PostgreSQL 16<br/>+ pgvector")]
-        RD[("Redis<br/>세션 · 페어링 · 캐시 · 재질문 맥락")]
-        API --- PG
-        API --- RD
-    end
-
-    subgraph External["🌐 External APIs"]
-        OAI["OpenAI<br/>STT · GPT · Embedding · Web Search"]
-        JEV["TypeSafe Jev<br/>1차 의도 분류"]
-        EL["ElevenLabs<br/>TTS"]
-        OW["OpenWeather"]
-        YT["YouTube Data API"]
-    end
-
-    PY -- "WebSocket (음성)" --> API
-    UI -- "REST · SSE" --> API
-    APP -- "REST" --> API
-    API --> OAI & JEV & EL & OW & YT
-```
+<img src="./assets/system.png" alt="Purby system architecture" width="100%"/>
 
 - **디바이스**: Python 클라이언트가 호출어 감지, 녹음, 응답 재생을 맡고, React 화면이 퍼비 캐릭터와 생활 정보를 보여줘요. systemd 서비스로 부팅하면 바로 실행돼요.
 - **서버**: FastAPI가 음성 WebSocket, REST API, SSE 이벤트를 제공해요. 디바이스와 서버는 **Tailscale** 사설망으로 연결돼요.
