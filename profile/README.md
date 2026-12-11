@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/hero_image.png" alt="Purby hero" width="100%"/>
+<img src="https://raw.githubusercontent.com/ai-purby/.github/main/profile/assets/hero_image.png" alt="Purby hero" width="100%"/>
 
 <br/>
 
@@ -56,19 +56,19 @@ Purby는 **음성 인터랙션**과 **3D 캐릭터 UI**를 결합한 AI 스마�
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="./assets/icons/icon_conversation.png" alt="음성 대화" width="110"><br/>
+      <img src="https://raw.githubusercontent.com/ai-purby/.github/main/profile/assets/icons/icon_conversation.png" alt="음성 대화" width="110"><br/>
       <strong>AI 음성 대화</strong>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/icons/icon_weather.png" alt="날씨 정보" width="110"><br/>
+      <img src="https://raw.githubusercontent.com/ai-purby/.github/main/profile/assets/icons/icon_weather.png" alt="날씨 정보" width="110"><br/>
       <strong>날씨 정보</strong>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/icons/icon_alert.png" alt="알림" width="110"><br/>
+      <img src="https://raw.githubusercontent.com/ai-purby/.github/main/profile/assets/icons/icon_alert.png" alt="알림" width="110"><br/>
       <strong>타이머 · 알람</strong>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/icons/icon_schedule.png" alt="일정 관리" width="110"><br/>
+      <img src="https://raw.githubusercontent.com/ai-purby/.github/main/profile/assets/icons/icon_schedule.png" alt="일정 관리" width="110"><br/>
       <strong>일정 · 메모</strong>
     </td>
   </tr>
@@ -152,7 +152,7 @@ sequenceDiagram
 
 ## 🏗️ System Architecture
 
-<img src="./assets/system.png" alt="Purby system architecture" width="100%"/>
+<img src="https://raw.githubusercontent.com/ai-purby/.github/main/profile/assets/system.png" alt="Purby system architecture" width="100%"/>
 
 - **디바이스**: Python 클라이언트가 호출어 감지, 녹음, 응답 재생을 맡고, React 화면이 퍼비 캐릭터와 생활 정보를 보여줘요. systemd 서비스로 부팅하면 바로 실행돼요.
 - **서버**: FastAPI가 음성 WebSocket, REST API, SSE 이벤트를 제공해요. 디바이스와 서버는 **Tailscale** 사설망으로 연결돼요.
@@ -300,19 +300,19 @@ Jetson Nano 4GB에서 직접 돌리는 **faster-whisper small(int8)**을 기준 
 <table>
   <tr>
     <td align="center" width="33%">
-      <img src="./assets/members/kim-gyumin.png" alt="김규민" width="140"><br/>
+      <img src="https://raw.githubusercontent.com/ai-purby/.github/main/profile/assets/members/kim-gyumin.png" alt="김규민" width="140"><br/>
       <b>김규민</b><br/>
       <sub>팀장 · Device Frontend · System Design</sub><br/>
       <a href="https://github.com/Ka11yV"><img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white"/></a>
     </td>
     <td align="center" width="33%">
-      <img src="./assets/members/yoo-seungmin.png" alt="유승민" width="140"><br/>
+      <img src="https://raw.githubusercontent.com/ai-purby/.github/main/profile/assets/members/yoo-seungmin.png" alt="유승민" width="140"><br/>
       <b>유승민</b><br/>
       <sub>Backend · Database</sub><br/>
       <a href="https://github.com/msnoeuan"><img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white"/></a>
     </td>
     <td align="center" width="33%">
-      <img src="./assets/members/shin-junsoo.png" alt="신준수" width="140"><br/>
+      <img src="https://raw.githubusercontent.com/ai-purby/.github/main/profile/assets/members/shin-junsoo.png" alt="신준수" width="140"><br/>
       <b>신준수</b><br/>
       <sub>Mobile App</sub><br/>
       <a href="https://github.com/elizabeth030310"><img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white"/></a>
