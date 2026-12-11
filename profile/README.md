@@ -124,27 +124,7 @@ Purby는 **음성 인터랙션**과 **3D 캐릭터 UI**를 결합한 AI 스마�
 
 ## 🗣️ Voice Pipeline
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor U as 사용자
-    participant D as Device<br/>(Jetson Nano)
-    participant W as Web UI<br/>(퍼비 화면)
-    participant B as Backend<br/>(FastAPI)
-    participant AI as AI APIs
-
-    U->>D: "퍼비야"
-    D->>D: openWakeWord 호출어 감지
-    D->>B: 음성 스트림 (WebSocket, 16kHz PCM)
-    B-->>W: 듣기 상태 · 음량 (SSE)
-    B->>AI: STT (gpt-transcribe)
-    B->>AI: 의도 분류 (Jev 1차 → 필요 시 GPT 2차)
-    B->>B: 메모 · 일정 · 날씨 · 기억 처리
-    B->>AI: 감정 태그 TTS (ElevenLabs)
-    B-->>W: 자막 · 말풍선 (SSE)
-    B-->>D: 응답 문장 + MP3
-    D-->>U: 퍼비가 대답
-```
+<img src="https://raw.githubusercontent.com/ai-purby/.github/main/profile/assets/voice_pipeline.png" alt="Purby voice pipeline" width="100%"/>
 
 <br/>
 
